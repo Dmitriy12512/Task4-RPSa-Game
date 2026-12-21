@@ -1,1 +1,2 @@
 # Task4-RPSa-Game
+I need grid layout with 3 rows 2 columns, columns rate 80% over 20%, rows 60%,30%,10% and column 2 span over all 3 rows, for rows it will be div's classes: body, button-container, footer. 
