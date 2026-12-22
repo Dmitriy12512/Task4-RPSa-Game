@@ -6,18 +6,25 @@ let moves = Array.from(
   document.querySelectorAll('.moves'),
   button => button.textContent.trim()
 );
-let computerChoice = computerIndex();
+let computerChoice = null;
+let roundReady = false;
 
-function computerIndex() {
-  return Math.floor(Math.random() * moves.length);
-}
-
-function resetGame() {
+async function resetGame() {
   round = false;
-  computerChoice = computerIndex();
+  roundReady = false;
+  computerChoice = null;
   $('header').textContent = 'Pick Your Move!';
   $('text').textContent = 'You can change number of rows and rules in the settings';
   $('playAgain').hidden = true;
+  $('computerReveal').hidden = true;
+  $('computerReveal').textContent = '';
+  $('computerCommitment').textContent = '';
+  renderMoveButtons();
+
+  const aRound = await RoundCommitment.create(moves);
+  computerChoice = aRound.index;
+  $('computerCommitment').textContent = `Computer commitment: ${aRound.commitment}`;
+  roundReady = true;
   renderMoveButtons();
 }
 
@@ -28,8 +35,8 @@ function renderMoveButtons() {
     button.type = 'button';
     button.className = 'button moves';
     button.textContent = move;
-    button.disabled = round;
-    button.classList.toggle('disabled', round);
+    button.disabled = round || !roundReady;
+    button.classList.toggle('disabled', round || !roundReady);
     button.addEventListener('click', () => playRound(index));
     container.append(button);
   });
@@ -41,18 +48,26 @@ function winner(playerChoice, selectedComputerChoice) {
   return distance <= (moves.length - 1) / 2 ? 'You win!' : 'Computer wins!';
 }
 
-function playRound(playerChoice) {
-  if (round) return;
+async function playRound(playerChoice) {
+  if (round || !roundReady) return;
   round = true;
   const result = winner(playerChoice, computerChoice);
   $('header').textContent = result;
-  $('text').textContent = `You chose ${moves[playerChoice]}, Computer chose ${moves[computerChoice]}`;
   $('playAgain').hidden = false;
-  container.querySelectorAll('button').forEach(button => { button.disabled = true; button.classList.add('disabled'); });
+  container.querySelectorAll('button').forEach(button => {
+    button.disabled = true;
+    button.classList.add('disabled');
+  });
+
+  const reveal = await RoundCommitment.reveal();
+  $('text').textContent = `You chose ${moves[playerChoice]}, Computer choose ${reveal.move}`;
+  $('computerReveal').textContent =
+    `key: ${reveal.key}${reveal.isValid ? ' (commitment verified)' : ' (commitment failed)'}`;
+  $('computerReveal').hidden = false;
 }
 
 $('playAgain').addEventListener('click', resetGame);
-renderMoveButtons();
+resetGame();
 
 window.RPSGame = {
   getMoves: () => [...moves],

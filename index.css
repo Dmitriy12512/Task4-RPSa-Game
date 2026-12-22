@@ -19,7 +19,10 @@ body {
     background: var(--primary-color);
     color: var(--secondary-color);
 }
-body, button { font-family: Arial, sans-serif; }
+
+body, button { 
+    font-family: Arial, sans-serif; 
+}
 
 .header {
     display: flex;
@@ -39,11 +42,15 @@ body, button { font-family: Arial, sans-serif; }
     border-radius: 12px;
 }
 
-.body {
+.body, .body div {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+
+.body {
+    gap: 32px;
 }
 
 .body h1 {
@@ -53,11 +60,18 @@ body, button { font-family: Arial, sans-serif; }
 
 .button-container {
     width: 50%;
-    margin: auto;
+    margin: 48px auto;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 36px;
+}
+
+.commitment { 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 .button {
@@ -71,8 +85,21 @@ body, button { font-family: Arial, sans-serif; }
     font-size: 0.9rem;
     font-weight: bold;
 }
-#playAgain { margin-top: 48px; }
-.button:disabled { background-color: var(--disabled-color); cursor: not-allowed; }
+
+#computerCommitment {
+    margin: 0;
+    font-family: monospace;
+    font-size: .9rem;
+}
+
+#computerReveal {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+#computerReveal[hidden] {
+    display: none;
+}
 
 .footer {
     display: flex;
@@ -96,6 +123,11 @@ a:hover {
 .close-button,
 .change-button {
     cursor: pointer;
+}
+
+.button:disabled { 
+    background-color: var(--disabled-color); 
+    cursor: not-allowed; 
 }
 
 .button:hover,
