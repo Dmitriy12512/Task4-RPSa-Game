@@ -31,7 +31,7 @@ body, button {
     padding: 20px;
 }
 
-.settings {
+.settingsButton {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -119,7 +119,7 @@ a:hover {
 }
 
 .button,
-.settings,
+.settingsButton,
 .close-button,
 .change-button {
     cursor: pointer;
@@ -131,7 +131,7 @@ a:hover {
 }
 
 .button:hover,
-.settings:hover {
+.settingsButton:hover {
     background: var(--hover-color);
 }
 
@@ -150,7 +150,7 @@ a:hover {
     display: none;
 }
 
-.settings-dialog {
+.settings {
     width: min(560px, 100%);
     max-height: min(90vh, 800px);
     overflow-y: auto;
@@ -168,7 +168,7 @@ a:hover {
     gap: 20px;
 }
 
-.dialog-title {
+.settings-title {
     margin: 0;
     color: white;
     font-size: 1.8rem;
@@ -192,13 +192,10 @@ a:hover {
 }
 
 .list-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     margin: 22px 0 10px;
 }
 
-.settings-move-list {
+.moves-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -255,6 +252,52 @@ a:hover {
     flex-wrap: wrap;
     gap: 10px;
     margin-top: 14px;
+}
+
+.rules-heading {
+    margin: 22px 0 4px;
+}
+
+.rules-visualization {
+    overflow-x: auto;
+}
+
+.rules-empty {
+    color: var(--light-text);
+}
+
+.rules-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.78rem;
+    text-align: center;
+}
+
+.rules-table th,
+.rules-table td {
+    min-width: 58px;
+    padding: 7px 5px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.rules-table th {
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.rules-result {
+    font-weight: bold;
+}
+
+.rules-win {
+    background: rgba(85, 200, 120, 0.28);
+}
+
+.rules-loss {
+    background: rgba(255, 155, 141, 0.22);
+}
+
+.rules-draw {
+    background: rgba(255, 255, 255, 0.12);
 }
 
 .change-button {

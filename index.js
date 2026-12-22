@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
-const container = $('button-container');
 
+const container = $('button-container');
 let round = false;
 let moves = Array.from(
   document.querySelectorAll('.moves'),

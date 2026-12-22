@@ -1,14 +1,9 @@
 const g = (id) => document.getElementById(id);
+
 const settingsModal = g('modal-page');
-const settingsMoveList = g('settingsMoveList');
+const movesList = g('movesList');
 const settingsError = g('settingsError');
-
-const RANDOM_MOVE_NAMES = [
-  'Osiris', 'Fire', 'Borg', 'Ember', 'Nova', 'Frost', 'Storm', 'Vortex',
-  'Phoenix', 'Shadow', 'Titan', 'Echo', 'Blaze', 'Cobra', 'Aurora', 'Rune',
-  'Comet', 'Thunder', 'Crystal', 'Orbit', 'Venom', 'Solar', 'Mystic', 'Quartz'
-];
-
+const rulesVisualization = g('rulesVisualization');
 let settingsDraft = [];
 let draggedRow = null;
 
@@ -23,7 +18,7 @@ function makeRandomNames(count = 2) {
 
   for (let n = 0; n < count; n++) {
     let name = '';
-    const syllables = 3;
+    const syllables = 2;
 
     for (let i = 0; i < syllables; i++) {
       const consonant =
@@ -54,8 +49,58 @@ function closeSettings() {
   setError();
 }
 
+function renderRulesVisualization() {
+  rulesVisualization.replaceChildren();
+
+  const names = settingsDraft.map((name, index) => name.trim() || `Move ${index + 1}`);
+  const winsAhead = (names.length - 1) / 2;
+  const table = document.createElement('table');
+  table.className = 'rules-table';
+
+  const header = table.createTHead().insertRow();
+  const corner = document.createElement('th');
+  corner.textContent = 'You \\ Computer';
+  header.append(corner);
+
+  names.forEach(name => {
+    const th = document.createElement('th');
+    th.textContent = name;
+    header.append(th);
+  });
+
+  const body = table.createTBody();
+  names.forEach((playerName, playerIndex) => {
+    const row = body.insertRow();
+    const playerHeader = document.createElement('th');
+    playerHeader.textContent = playerName;
+    row.append(playerHeader);
+
+    names.forEach((computerName, computerIndex) => {
+      const cell = row.insertCell();
+
+      if (playerIndex === computerIndex) {
+        cell.textContent = 'Draw';
+        cell.className = 'rules-result rules-draw';
+        return;
+      }
+
+      const distance =
+        (playerIndex - computerIndex + names.length) % names.length;
+      if (distance <= winsAhead) {
+        cell.textContent = 'Win';
+        cell.className = 'rules-result rules-win';
+      } else {
+        cell.textContent = 'Lose';
+        cell.className = 'rules-result rules-loss';
+      }
+    });
+  });
+
+  rulesVisualization.append(table);
+}
+
 function renderSettings() {
-  settingsMoveList.replaceChildren();
+  movesList.replaceChildren();
 
   settingsDraft.forEach((name, index) => {
     const row = document.createElement('li');
@@ -79,6 +124,7 @@ function renderSettings() {
     input.value = name;
     input.addEventListener('input', () => {
       settingsDraft[index] = input.value;
+      renderRulesVisualization();
     });
 
     row.append(handle, number, input);
@@ -91,7 +137,7 @@ function renderSettings() {
     row.addEventListener('dragend', () => {
       row.classList.remove('dragging');
       draggedRow = null;
-      settingsMoveList.querySelectorAll('.move-row').forEach(item => {
+      movesList.querySelectorAll('.move-row').forEach(item => {
         item.classList.remove('drag-over');
       });
     });
@@ -111,10 +157,11 @@ function renderSettings() {
       settingsDraft.splice(to, 0, moved);
       renderSettings();
     });
-    settingsMoveList.append(row);
+    movesList.append(row);
   });
 
-  g('DeleteMoves').disabled = settingsDraft.length <= 3;
+  g('deleteMoves').disabled = settingsDraft.length <= 3;
+  renderRulesVisualization();
 }
 
 function addMoves() {
@@ -159,8 +206,8 @@ function applySettings() {
 g('settingsButton').addEventListener('click', openSettings);
 g('closeButton').addEventListener('click', closeSettings);
 g('saveButton').addEventListener('click', applySettings);
-g('AddMoves').addEventListener('click', addMoves);
-g('DeleteMoves').addEventListener('click', removeMoves);
+g('addMoves').addEventListener('click', addMoves);
+g('deleteMoves').addEventListener('click', removeMoves);
 
 const resetButton = g('resetButton');
 if (resetButton) {
