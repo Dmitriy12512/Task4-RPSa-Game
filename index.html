@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="index.css">
+    <script src="index.js" defer></script>
 </head>
 <body>
     <div class="header">
@@ -15,13 +16,14 @@
         </div> 
     </div>
     <div class="body">
-        <h1>Pick Your Move!</h1>
-        <p><i>You can change number of rows and rules in the settings</i></p>
+        <h1 id="header">Pick Your Move!</h1>
+        <p id="text"><i>You can change number of rows and rules in the settings</i></p>
+        <button class="button" id="playAgain" hidden>Play Again</button>
     </div>
     <div class="button-container">
-        <button class="button" id="rock">Rock</button>
-        <button class="button" id="paper">Paper</button>
-        <button class="button" id="scissors">Scissors</button>
+        <button class="button moves" id="rock">Rock</button>
+        <button class="button moves" id="paper">Paper</button>
+        <button class="button moves" id="scissors">Scissors</button>
     </div>
     <div class="footer">
         <p>Made by <a href="https://github.com/Dmitriy12512">@Dm1trych</a></p>

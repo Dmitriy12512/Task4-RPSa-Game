@@ -47,7 +47,7 @@ body {
     justify-content: center;
     gap: 36px;
 }
-.button-container button {
+.button {
     height: 50px;
     width: 150px;
     color: var(--primary-color);
