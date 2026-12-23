@@ -1,0 +1,7 @@
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task4-RPSa-Game\Task4Game\publish\Task4Game.exe
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task4-RPSa-Game\Task4Game\publish\appsettings.Development.json
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task4-RPSa-Game\Task4Game\publish\appsettings.json
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task4-RPSa-Game\Task4Game\publish\Task4Game.dll
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task4-RPSa-Game\Task4Game\publish\Task4Game.deps.json
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task4-RPSa-Game\Task4Game\publish\Task4Game.runtimeconfig.json
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task4-RPSa-Game\Task4Game\publish\Task4Game.pdb
